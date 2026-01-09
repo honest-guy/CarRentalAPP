@@ -1,16 +1,68 @@
-# car_rental_app
+# 🚗 Car Rental App (Flutter)
 
-A car rental app.
+Login Note
 
-## Getting Started
+Enter any 10-digit phone number to log in.
 
-This project is a starting point for a Flutter application.
 
-A few resources to get you started if this is your first Flutter project:
+A simple Car Rental Booking Application built using Flutter, following MVP architecture and Riverpod for state management.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+📱 Features
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Browse available cars
+
+View car details
+
+Book a car using Bottom Sheet confirmation
+
+View booked cars in the Bookings tab
+
+Clean UI with Bottom Navigation
+
+State management using Riverpod
+
+MVP architecture (Presenter–View–Model separation)
+
+🏗️ Architecture
+
+This project follows MVP (Model–View–Presenter) architecture:
+
+View → UI screens
+
+Presenter → Business logic
+
+Model → Data models
+
+State Management → Riverpod (StateNotifier)
+
+🧩 Tech Stack
+
+Flutter
+
+Dart
+
+Riverpod
+
+Material UI
+
+Bottom Navigation
+
+Modal Bottom Sheet
+
+⚡ How to Run the App (Fast)
+
+You can run the app quickly on Chrome (Web) or Android mobile/emulator.
+
+Run on Chrome (Web)
+flutter run -d chrome
+
+Run on Android Mobile / Emulator
+flutter run
+
+Login Note
+
+Enter any 10-digit phone number to log in.
+
+OTP verification is mocked for demo purposes.
+
+
