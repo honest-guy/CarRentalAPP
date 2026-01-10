@@ -17,7 +17,12 @@ class BookingListView extends ConsumerWidget {
     }
 
     return ListView.builder(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.fromLTRB(
+        12,
+        60, // 👈 space for HomeTopPanel (FIX)
+        12,
+        12,
+      ),
       itemCount: bookings.length,
       itemBuilder: (context, index) {
         final booking = bookings[index];

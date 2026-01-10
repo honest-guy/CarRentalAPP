@@ -38,22 +38,25 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      drawer: const AppDrawer(),
+      drawer: AppDrawer(
+        onSelectTab: (index) {
+          setState(() {
+            _selectedIndex = index;
+          });
+        },
+      ),
       body: Stack(
         children: [
-          /// CURRENT TAB CONTENT
           IndexedStack(
             index: _selectedIndex,
             children: _screens,
           ),
 
-          /// SHOW ONLY ON HOME TAB
           if (_selectedIndex == 0)
             const SafeArea(
               child: Padding(
                 padding: EdgeInsets.all(12),
-                child: HomeTopPanel(
-                ),
+                child: HomeTopPanel(),
               ),
             ),
         ],
@@ -169,37 +172,46 @@ class BottomNav extends StatelessWidget {
 
 
 class AppDrawer extends StatelessWidget {
-  const AppDrawer({super.key});
+  final ValueChanged<int> onSelectTab;
+
+  const AppDrawer({super.key, required this.onSelectTab});
 
   @override
   Widget build(BuildContext context) {
     return Drawer(
       child: ListView(
-        children: const [
-          DrawerHeader(
+        children: [
+          const DrawerHeader(
             decoration: BoxDecoration(color: Colors.yellow),
             child: Text(
               "Car Rental App",
               style: TextStyle(color: Colors.white, fontSize: 20),
             ),
           ),
+
           ListTile(
-            leading: Icon(Icons.history),
-            title: Text("Bookings"),
+            leading: const Icon(Icons.history),
+            title: const Text("Bookings"),
+            onTap: () {
+              Navigator.pop(context);
+              onSelectTab(1); // 👈 Bookings tab index
+            },
           ),
+
           ListTile(
-            leading: Icon(Icons.wallet),
-            title: Text("Wallet"),
-          ),
-          ListTile(
-            leading: Icon(Icons.settings),
-            title: Text("Settings"),
+            leading: const Icon(Icons.wallet),
+            title: const Text("Wallet"),
+            onTap: () {
+              Navigator.pop(context);
+              onSelectTab(2);
+            },
           ),
         ],
       ),
     );
   }
 }
+
 
 class CarSelectionView extends StatelessWidget {
   const CarSelectionView({super.key});
@@ -237,7 +249,12 @@ class CarSelectionView extends StatelessWidget {
     ];
 
     return ListView.builder(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.fromLTRB(
+        12,
+        140, // 👈 space for HomeTopPanel (FIX)
+        12,
+        12,
+      ),
       itemCount: cars.length,
       itemBuilder: (context, index) {
         final car = cars[index];
